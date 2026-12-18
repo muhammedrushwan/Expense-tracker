@@ -1,9 +1,14 @@
 import { useState, useEffect } from "react";
 
+const CATEGORIES = ["Food", "Travel", "Bills", "Shopping", "Salary", "Other"];
+
 function App() {
   const [text, setText] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("expense");
+  const [category, setCategory] = useState("Food");
+  const [date, setDate] = useState(new Date().toLocaleDateString("en-CA"));
+  const [filter, setFilter] = useState("all");
   const [transactions, setTransactions] = useState(() => {
     const saved = localStorage.getItem("transactions");
     return saved ? JSON.parse(saved) : [];
@@ -23,6 +28,10 @@ function App() {
 
   const balance = income - expenses;
 
+  const visibleTransactions = transactions.filter(
+    (t) => filter === "all" || t.type === filter
+  );
+
   function handleSubmit(e) {
     e.preventDefault();
     if (text === "" || amount === "") return;
@@ -32,9 +41,11 @@ function App() {
       text: text,
       amount: Number(amount),
       type: type,
+      category: category,
+      date: date,
     };
 
-    setTransactions([...transactions, newTransaction]);
+    setTransactions([newTransaction, ...transactions]);
     setText("");
     setAmount("");
   }
@@ -81,17 +92,46 @@ function App() {
           <option value="expense">Expense</option>
           <option value="income">Income</option>
         </select>
+        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+          {CATEGORIES.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+        <input
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+        />
         <button type="submit" className="add-btn">Add</button>
       </form>
 
       <h3>History</h3>
+      <div className="filters">
+        {["all", "income", "expense"].map((f) => (
+          <button
+            key={f}
+            className={filter === f ? "filter-btn active" : "filter-btn"}
+            onClick={() => setFilter(f)}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+
       <ul className="list">
-        {transactions.length === 0 && (
-          <p className="empty">No transactions yet.</p>
+        {visibleTransactions.length === 0 && (
+          <p className="empty">No transactions to show.</p>
         )}
-        {transactions.map((t) => (
+        {visibleTransactions.map((t) => (
           <li key={t.id} className={t.type}>
-            <span>{t.text}</span>
+            <div className="info">
+              <span>{t.text}</span>
+              <small className="meta">
+                {t.category || "Other"} · {t.date || "No date"}
+              </small>
+            </div>
             <span>
               {t.type === "income" ? "+" : "-"}₹{t.amount}
             </span>
