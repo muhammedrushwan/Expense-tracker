@@ -6,7 +6,7 @@
 
 body {
   font-family: system-ui, sans-serif;
-  background: #f1f5f9;
+  background: #2c76c1;
   display: flex;
   justify-content: center;
   padding: 24px 16px;
@@ -28,7 +28,7 @@ h1 {
 
 h3 {
   margin: 20px 0 10px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #0d61ce;
   padding-bottom: 6px;
 }
 
