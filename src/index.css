@@ -15,7 +15,7 @@ body {
 .container {
   width: 100%;
   max-width: 420px;
-  background: white;
+  background: rgb(158, 18, 18);
   padding: 24px;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
